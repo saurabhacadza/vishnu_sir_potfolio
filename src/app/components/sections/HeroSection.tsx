@@ -1,256 +1,220 @@
 'use client';
-
 import Image from 'next/image';
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { ArrowRight, X } from 'lucide-react';
 
-type HeroFormData = {
-  name: string;
-  email: string;
-  mobile: string;
-  class: string;
-  subject: string;
-  prefer_batch: string;
-};
+type HeroFormData = { name: string; mobile: string; class: string; subject: string };
+type FieldErrors = Partial<Record<keyof HeroFormData, string>>;
+const emptyForm: HeroFormData = { name: '', mobile: '', class: '', subject: '' };
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.08,
-    },
-  },
-};
-
-const titleVariants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8 },
-  },
-};
+function validateForm(data: HeroFormData): FieldErrors {
+  const errors: FieldErrors = {};
+  if (data.name.trim().length < 2) errors.name = 'Enter the student’s name.';
+  if (!/^\d{10}$/.test(data.mobile.trim())) errors.mobile = 'Enter a 10-digit mobile number.';
+  if (!data.class) errors.class = 'Select a class.';
+  if (!data.subject) errors.subject = 'Select a subject.';
+  return errors;
+}
 
 export default function HeroSection() {
-  const [formData, setFormData] = useState<HeroFormData>({
-    name: '',
-    email: '',
-    mobile: '',
-    class: '',
-    subject: '',
-    prefer_batch: '',
-  });
+  const enquiryDialog = useRef<HTMLDialogElement>(null);
+  const enquiryTrigger = useRef<HTMLButtonElement>(null);
+  const [formData, setFormData] = useState<HeroFormData>(emptyForm);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [submissionSucceeded, setSubmissionSucceeded] = useState(false);
 
   const handleChange =
     (field: keyof HeroFormData) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-      setFormData((prev) => ({ ...prev, [field]: event.target.value }));
+      setFormData((previous) => ({ ...previous, [field]: event.target.value }));
+      setFieldErrors((previous) => ({ ...previous, [field]: undefined }));
+      setStatusMessage(null);
     };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isSubmitting) return;
+    const errors = validateForm(formData);
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      document.getElementById(`hero-${Object.keys(errors)[0]}`)?.focus();
+      return;
+    }
+
     setIsSubmitting(true);
     setStatusMessage(null);
-
+    setSubmissionSucceeded(false);
     try {
       const response = await fetch('/api/hero-submission', {
         method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          mobile: formData.mobile.trim(),
+          class: formData.class,
+          subject: formData.subject,
+        }),
       });
-
-      if (!response.ok) {
-        throw new Error('Unable to send your request right now');
-      }
-
       const payload = await response.json();
-      if (!payload.success) {
-        throw new Error(payload.error || 'Something went wrong—please try again');
-      }
-
-      setStatusMessage('Thanks for reaching out! We will notify you shortly.');
-      setFormData({
-        name: '',
-        email: '',
-        mobile: '',
-        class: '',
-        subject: '',
-        prefer_batch: '',
-      });
+      if (!response.ok || !payload.success) throw new Error(typeof payload.error === 'string' ? payload.error : 'Unable to send your request right now. Please try again.');
+      setSubmissionSucceeded(true);
+      setStatusMessage('Thank you. Our team will contact you soon.');
+      setFormData(emptyForm);
     } catch (error) {
-      setStatusMessage(
-        (error as Error).message || 'Something went wrong—please try again in a moment.'
-      );
+      setStatusMessage(error instanceof Error ? error.message : 'Unable to send your request right now. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="home" className="section hero-section rw-hero" aria-labelledby="hero-heading">
-      <div className="container hero-content">
-        <motion.div
-          className="rw-hero__left hero-copy"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.h1 id="hero-heading" className="hero-title hero-title--inline" variants={titleVariants}>
-            <span className="hero-title__brand">Vidya Bhumi</span>
-          </motion.h1>
-          <motion.span className="hero-title__strapline" variants={titleVariants}>
-            Building thinkers, not just toppers
-          </motion.span>
-          <div className="hero-building-visual">
+    <>
+      <section id="home" className="section hero-section rw-hero hero-v2" aria-labelledby="hero-heading">
+        <div className="container hero-content hero-v2__content">
+          <div className="hero-v2__copy">
+            <p className="hero-v2__brand">Vidya Bhumi</p>
+            <h1 id="hero-heading" className="hero-v2__title">
+              Building Thinkers, <span>Not Just Toppers</span>
+            </h1>
+            <p className="hero-v2__lead">
+              Learn the concepts, practise with purpose, and approach exams with confidence.
+            </p>
+            <button
+              ref={enquiryTrigger}
+              className="hero-v2__cta"
+              type="button"
+              onClick={() => enquiryDialog.current?.showModal()}
+              aria-haspopup="dialog"
+              aria-controls="enquiry-dialog"
+            >
+              Request a call <ArrowRight size={19} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="hero-v2__visual">
             <Image
               src="/images/welcome-removebg-preview.png"
-              alt="Welcome banner"
-              width={540}
-              height={380}
+              alt="Student mascot holding a book and science flask"
+              fill
+              sizes="(max-width: 760px) 100vw, 42vw"
               priority
+              className="hero-v2__mascot"
             />
           </div>
-        </motion.div>
+        </div>
+      </section>
 
-        <motion.div
-          className="hero-form-container"
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.85, delay: 0.3 }}
-        >
-          <form className="hero-form" onSubmit={handleSubmit} noValidate>
-            <div className="hero-form-badge">
-              <span role="img" aria-label="gift">
-                🎁
-              </span>{' '}
-              GET 20% OFF ON YOUR FIRST BATCH!
-            </div>
-            <div className="hero-form-title">Quick Enrollment</div>
-            <div className="hero-form-subtitle">Join our community of achievers</div>
-
-            <div className="hero-form-group">
-              <label htmlFor="hero-name">YOUR NAME</label>
+      <dialog
+        id="enquiry-dialog"
+        ref={enquiryDialog}
+        className="hero-v2__dialog"
+        aria-labelledby="enquiry-heading"
+        aria-describedby="enquiry-description"
+        onClose={() => enquiryTrigger.current?.focus()}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) enquiryDialog.current?.close();
+        }}
+      >
+        <div className="hero-v2__dialog-content">
+          <button
+            className="hero-v2__close"
+            type="button"
+            aria-label="Close enquiry form"
+            onClick={() => enquiryDialog.current?.close()}
+          >
+            <X size={21} aria-hidden="true" />
+          </button>
+          <p className="hero-v2__dialog-eyebrow">Speak with our team</p>
+          <h2 id="enquiry-heading">Find the right course</h2>
+          <p id="enquiry-description" className="hero-v2__dialog-description">
+            Tell us a little about the student. We’ll call to discuss the next step.
+          </p>
+          <form className="hero-v2__form" onSubmit={handleSubmit} noValidate>
+            <div className="hero-v2__field">
+              <label htmlFor="hero-name">Student’s name</label>
               <input
                 id="hero-name"
                 type="text"
-                placeholder="Enter your name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange('name')}
-                required
+                aria-invalid={Boolean(fieldErrors.name)}
+                aria-describedby={fieldErrors.name ? 'hero-name-error' : undefined}
+                maxLength={80}
               />
+              {fieldErrors.name && <span id="hero-name-error" className="hero-v2__error">{fieldErrors.name}</span>}
             </div>
-
-            <div className="hero-form-group">
-              <label htmlFor="hero-email">EMAIL ID</label>
-              <input
-                id="hero-email"
-                type="email"
-                placeholder="your@email.com"
-                value={formData.email}
-                onChange={handleChange('email')}
-                required
-              />
-            </div>
-
-            <div className="hero-form-group">
-              <label htmlFor="hero-mobile">MOBILE NUMBER</label>
+            <div className="hero-v2__field">
+              <label htmlFor="hero-mobile">Mobile number</label>
               <input
                 id="hero-mobile"
                 type="tel"
-                placeholder="10-digit number"
+                inputMode="numeric"
+                autoComplete="tel-national"
+                placeholder="10-digit mobile number"
                 value={formData.mobile}
                 onChange={handleChange('mobile')}
-                required
+                aria-invalid={Boolean(fieldErrors.mobile)}
+                aria-describedby={fieldErrors.mobile ? 'hero-mobile-error' : undefined}
+                maxLength={10}
               />
+              {fieldErrors.mobile && <span id="hero-mobile-error" className="hero-v2__error">{fieldErrors.mobile}</span>}
             </div>
-
-            <div className="hero-form-row">
-              <div className="hero-form-group hero-form-half">
-                <label htmlFor="hero-class">CLASS</label>
-                <div className="hero-form-select-wrapper">
-                  <select
-                    id="hero-class"
-                    className="hero-form-select"
-                    value={formData.class}
-                    onChange={handleChange('class')}
-                    required
-                  >
-                    <option value="">Select Class</option>
-                    <option value="5">5th Grade</option>
-                    <option value="6">6th Grade</option>
-                    <option value="7">7th Grade</option>
-                    <option value="8">8th Grade</option>
-                    <option value="9">9th Grade</option>
-                    <option value="10">10th Grade</option>
-                    <option value="11">11th Grade</option>
-                    <option value="12">12th Grade</option>
-                    <option value="jee">JEE Aspirant</option>
-                    <option value="neet">NEET Aspirant</option>
-                  </select>
-                </div>
-              </div>
-              <div className="hero-form-group hero-form-half">
-                <label htmlFor="hero-subject">SUBJECT</label>
-                <div className="hero-form-select-wrapper">
-                  <select
-                    id="hero-subject"
-                    className="hero-form-select"
-                    value={formData.subject}
-                    onChange={handleChange('subject')}
-                    required
-                  >
-                    <option value="">Select Subject</option>
-                    <option value="math">Mathematics</option>
-                    <option value="biology">Biology</option>
-                    <option value="physics">Physics</option>
-                    <option value="chemistry">Chemistry</option>
-                    <option value="accountancy">Accountancy</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <div className="hero-form-group hero-form-batch">
-              <label htmlFor="hero-batch">PREFERRED BATCH</label>
-              <div className="hero-form-select-wrapper">
+            <div className="hero-v2__field-row">
+              <div className="hero-v2__field">
+                <label htmlFor="hero-class">Class</label>
                 <select
-                  id="hero-batch"
-                  className="hero-form-select"
-                  value={formData.prefer_batch}
-                  onChange={handleChange('prefer_batch')}
-                  required
+                  id="hero-class"
+                  value={formData.class}
+                  onChange={handleChange('class')}
+                  aria-invalid={Boolean(fieldErrors.class)}
+                  aria-describedby={fieldErrors.class ? 'hero-class-error' : undefined}
                 >
-                  <option value="">Select Batch</option>
-                  <option value="morning">Morning (6-8 AM)</option>
-                  <option value="afternoon">Afternoon (2-4 PM)</option>
-                  <option value="evening">Evening (5-7 PM)</option>
-                  <option value="weekend">Weekend Intensive</option>
+                  <option value="">Select class</option>
+                  <option value="5">5th Grade</option>
+                  <option value="6">6th Grade</option>
+                  <option value="7">7th Grade</option>
+                  <option value="8">8th Grade</option>
+                  <option value="9">9th Grade</option>
+                  <option value="10">10th Grade</option>
+                  <option value="11">11th Grade</option>
+                  <option value="12">12th Grade</option>
+                  <option value="jee">JEE Aspirant</option>
+                  <option value="neet">NEET Aspirant</option>
                 </select>
+                {fieldErrors.class && <span id="hero-class-error" className="hero-v2__error">{fieldErrors.class}</span>}
+              </div>
+              <div className="hero-v2__field">
+                <label htmlFor="hero-subject">Subject</label>
+                <select
+                  id="hero-subject"
+                  value={formData.subject}
+                  onChange={handleChange('subject')}
+                  aria-invalid={Boolean(fieldErrors.subject)}
+                  aria-describedby={fieldErrors.subject ? 'hero-subject-error' : undefined}
+                >
+                  <option value="">Select subject</option>
+                  <option value="math">Mathematics</option>
+                  <option value="biology">Biology</option>
+                  <option value="physics">Physics</option>
+                  <option value="chemistry">Chemistry</option>
+                  <option value="accountancy">Accountancy</option>
+                </select>
+                {fieldErrors.subject && <span id="hero-subject-error" className="hero-v2__error">{fieldErrors.subject}</span>}
               </div>
             </div>
-
-            <button type="submit" className="hero-form-btn" disabled={isSubmitting}>
-              {isSubmitting ? 'Submitting...' : 'Apply Now'}
+            <button type="submit" className="hero-v2__submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Sending request…' : 'Request a call'}
             </button>
-
-            <p className="hero-form-note">
-              ✓ Expert guidance • ✓ Free assessment • ✓ Personalized roadmap
-            </p>
-
+            <p className="hero-v2__privacy">We’ll use your details only to respond to this enquiry.</p>
             {statusMessage && (
-              <p className="hero-form-status" aria-live="polite">
+              <p className={`hero-v2__status ${submissionSucceeded ? 'hero-v2__status--success' : ''}`} role={submissionSucceeded ? 'status' : 'alert'}>
                 {statusMessage}
               </p>
             )}
           </form>
-        </motion.div>
-      </div>
-    </section>
+        </div>
+      </dialog>
+    </>
   );
 }

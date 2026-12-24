@@ -1,0 +1,125 @@
+.teaching .teaching-subgrid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.teaching .teaching-subject-mobile {
+  display: block;
+  border-bottom: 1px solid rgba(100, 116, 139, .3);
+}
+
+.teaching .teaching-subject-mobile summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text-primary);
+  list-style: none;
+  text-align: left;
+}
+
+.teaching .teaching-subject-mobile summary::-webkit-details-marker { display: none; }
+.teaching .teaching-subject-mobile summary::after { content: '+'; font-size: 22px; }
+.teaching .teaching-subject-mobile[open] summary::after { content: '−'; }
+.teaching .teaching-subject-mobile summary:focus-visible { outline: 3px solid #d39b2b; outline-offset: 2px; }
+.teaching .teaching-subject-mobile .teaching-list { padding: 0 0 16px; text-align: left; }
+
+.teaching .teaching-subject-mobile .teaching-line {
+  width: 7px;
+  height: 7px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: #1f7a5a;
+}
+
+/* Phone layout for Teaching Methodology. Desktop and tablet styles stay intact. */
+@media (max-width: 640px) {
+  .teaching.section-theme {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0;
+    overflow-x: clip;
+  }
+
+  .teaching .teaching-shell.container {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 20px;
+    align-items: stretch;
+  }
+
+  .teaching .teaching-header,
+  .teaching .teaching-layout,
+  .teaching .teaching-content,
+  .teaching .teaching-card,
+  .teaching .teaching-block,
+  .teaching .teaching-subgrid,
+  .teaching .teaching-subcol,
+  .teaching .teaching-visual,
+  .teaching .teaching-visual__frame {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .teaching .teaching-layout,
+  .teaching .teaching-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .teaching .teaching-card.teaching-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 20px;
+    margin: 0;
+    border-radius: 16px;
+  }
+
+  .teaching .teaching-block,
+  .teaching .teaching-block--split {
+    border: 0;
+    padding: 0;
+  }
+
+  .teaching .teaching-subgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .teaching .teaching-subcol {
+    display: grid;
+    gap: 8px;
+  }
+
+  .teaching .teaching-list li {
+    display: flex;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .teaching .teaching-list li > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .teaching .teaching-visual {
+    order: -1;
+    margin: 0;
+  }
+
+  .teaching .teaching-visual__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
 const faculty = [
@@ -8,7 +8,7 @@ const faculty = [
     name: 'Vaishnavi Shettigar',
     subject: 'Biology Faculty',
     specialization: 'Grades 9–12, NEET, International Biology',
-    experience: '8+ years',
+    experience: '9 years',
     description: 'Experienced Biology educator emphasizing NCERT mastery, clear conceptual explanations, and diagram-based learning. Expert in high-yield exam questions.',
     style: 'Conceptual • Detailed • Application-Driven',
     icon: '🔬',
@@ -18,9 +18,9 @@ const faculty = [
     name: 'Sapna Jha',
     subject: 'Chemistry Faculty',
     specialization: 'Class 11 & Class 12, Boards and Competitive Examinations',
-    experience: '18+ years',
+    experience: '19+ years',
     description:
-      'Sapna Jha is an experienced Chemistry educator with 18+ years of teaching experience for Class 11 and Class 12 students. She has mentored 1000+ students across different boards and competitive examinations, helping them build strong conceptual understanding and problem-solving skills in Chemistry.',
+      'Sapna Jha is an experienced Chemistry educator with 19+ years of teaching experience for Class 11 and Class 12 students. She has mentored 1000+ students across different boards and competitive examinations, helping them build strong conceptual understanding and problem-solving skills in Chemistry.',
     style: 'Conceptual • Problem-Solving • Exam-Oriented',
     icon: '⚗️',
     image: '/images/founders/Sapna Jha.png',
@@ -29,7 +29,7 @@ const faculty = [
     name: 'Vishnu Walke',
     subject: 'Mathematics Faculty',
     specialization: 'Grades 11–12, JEE Main & Advanced, AP Calculus, SAT',
-    experience: '10+ years',
+    experience: '13+ years',
     description: 'Senior Mathematics educator specializing in logic-driven, exam-oriented teaching. Known for building strong mathematical thinking and confidence in every student.',
     style: 'Disciplined • Logic-Driven • Exam-Focused',
     icon: '📐',
@@ -74,6 +74,7 @@ const cardVariants = {
 };
 
 export default function FacultySection() {
+  const [expandedProfile, setExpandedProfile] = useState<number | null>(null);
   return (
     <section id="faculty" className="faculty-section">
       <div className="faculty-container">
@@ -84,8 +85,8 @@ export default function FacultySection() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true, margin: '-100px' }}
         >
-          <h2>Meet Our Expert Faculty</h2>
-          <p>Subject specialists with proven teaching excellence and competitive exam expertise</p>
+          <h2>Meet the Minds Behind Your Learning</h2>
+          <p>Experienced educators. Subject specialists. One commitment: helping students become independent thinkers.</p>
         </motion.div>
 
         <motion.div
@@ -98,16 +99,27 @@ export default function FacultySection() {
           {faculty.map((teacher, index) => (
             <motion.div
               key={index}
-              className="faculty-card"
+              className={`faculty-card${expandedProfile === index ? ' faculty-card--expanded' : ''}`}
               variants={cardVariants}
-              whileHover="hover"
             >
               <div className="faculty-photo">
-                <img src={teacher.image} alt={teacher.name} loading="lazy" />
+                <img src={teacher.image} alt={`${teacher.name}, ${teacher.subject}`} loading="lazy" decoding="async" />
               </div>
               <h3 className="faculty-name">{teacher.name}</h3>
               <p className="faculty-subject">{teacher.subject}</p>
               
+              <div className="faculty-more faculty-more--mobile">
+              <button type="button" className="faculty-profile-toggle" aria-expanded={expandedProfile === index} aria-controls={`faculty-profile-${index}`} onClick={() => setExpandedProfile(expandedProfile === index ? null : index)}>{expandedProfile === index ? 'Close profile' : 'View profile'}</button>
+              <div id={`faculty-profile-${index}`} hidden={expandedProfile !== index}>
+              <div className="faculty-details">
+                <div className="detail-row"><span className="label">Experience:</span><span className="value">{teacher.experience}</span></div>
+                <div className="detail-row"><span className="label">Specializes In:</span><span className="value">{teacher.specialization}</span></div>
+                <div className="detail-row"><span className="label">Teaching Style:</span><span className="value">{teacher.style}</span></div>
+              </div>
+              <p className="faculty-bio">{teacher.description}</p>
+              </div>
+              </div>
+              <div className="faculty-more--desktop">
               <div className="faculty-details">
                 <div className="detail-row">
                   <span className="label">Experience:</span>
@@ -124,6 +136,7 @@ export default function FacultySection() {
               </div>
 
               <p className="faculty-bio">{teacher.description}</p>
+              </div>
               
               <div className="faculty-accent"></div>
             </motion.div>

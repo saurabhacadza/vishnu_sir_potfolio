@@ -34,7 +34,7 @@ export default function AboutSection() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true, margin: '-100px' }}
         >
-          <h2>About Vidya Bhumi</h2>
+          <h1>About Vidyabhumi</h1>
           <div className="header-underline"></div>
         </motion.div>
 
@@ -48,7 +48,7 @@ export default function AboutSection() {
           {/* Mission */}
           <motion.div className="about-card" variants={itemVariants}>
             <div className="card-icon">🎯</div>
-            <h3>Our Mission</h3>
+            <h2>Our Mission</h2>
             <p>
               We are a specialized Mathematics and Biology coaching platform focused on building deep conceptual clarity and advanced problem-solving ability for high school and competitive exam students.
             </p>
@@ -60,7 +60,7 @@ export default function AboutSection() {
           {/* Philosophy */}
           <motion.div className="about-card" variants={itemVariants}>
             <div className="card-icon">💡</div>
-            <h3>Our Philosophy</h3>
+            <h2>Our Philosophy</h2>
             <p>
               We do not believe in shortcuts, memorization tricks, or rushed syllabus completion. Our goal is to create independent thinkers who can confidently handle unfamiliar and high-difficulty problems.
             </p>
@@ -74,7 +74,7 @@ export default function AboutSection() {
           {/* Vision */}
           <motion.div className="about-card" variants={itemVariants}>
             <div className="card-icon">🌟</div>
-            <h3>Our Vision</h3>
+            <h2>Our Vision</h2>
             <p>
               To build a concept-first, system-driven Science & Mathematics learning platform that prepares students not just for exams, but for higher academic thinking.
             </p>
@@ -86,7 +86,7 @@ export default function AboutSection() {
           {/* Problem We Solve */}
           <motion.div className="about-card" variants={itemVariants}>
             <div className="card-icon">🔍</div>
-            <h3>The Problem We Address</h3>
+            <h2>The Problem We Address</h2>
             <p>
               Students often cover the syllabus but lack conceptual depth and application skills. We solve this through structured, disciplined academic philosophy backed by years of teaching experience across Indian and international boards.
             </p>
@@ -95,7 +95,7 @@ export default function AboutSection() {
           {/* Target Students */}
           <motion.div className="about-card" variants={itemVariants}>
             <div className="card-icon">👨‍🎓</div>
-            <h3>For Whom?</h3>
+            <h2>For Whom?</h2>
             <p>
               Grades 9–12, JEE Main & Advanced, NEET, AP Calculus (AB & BC), and International Curricula (Australia, US, UK).
             </p>
@@ -107,7 +107,7 @@ export default function AboutSection() {
           {/* Our Promise */}
           <motion.div className="about-card" variants={itemVariants}>
             <div className="card-icon">✓</div>
-            <h3>Our Promise</h3>
+            <h2>Our Promise</h2>
             <p>
               High academic expectations, honest guidance, structured feedback, and consistent mentoring to help you achieve your full potential.
             </p>

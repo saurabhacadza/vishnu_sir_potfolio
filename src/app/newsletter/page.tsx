@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import NewsletterClient from './NewsletterClient'
 
 export const metadata: Metadata = {
-  title: 'The Thinking Student | Vidya Bhumi',
+  title: 'The Thinking Student',
   description:
-    'The Thinking Student — Vidya Bhumi’s newsletter with fresh problems, concepts, and study insights for serious Mathematics and Biology aspirants.',
+    'Read The Thinking Student, Vidyabhumi’s newsletter with problems, concepts and study insights for Mathematics and Biology learners.',
 }
 
 export default function NewsletterPage() {

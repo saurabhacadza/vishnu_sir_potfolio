@@ -24,7 +24,7 @@ const GALLERY_DATA: Record<GalleryCategory, GalleryItem[]> = {
       id: 'cls-1',
       title: 'Focused Learning',
       caption: 'Students solving problems together in class.',
-      image: '/images/image_4.png',
+      image: '/images/image_4.webp',
     },
     {
       id: 'cls-2',
@@ -36,13 +36,13 @@ const GALLERY_DATA: Record<GalleryCategory, GalleryItem[]> = {
       id: 'cls-3',
       title: 'Doubt Corner',
       caption: 'Mentors helping learners one-on-one.',
-      image: '/images/image_3.png',
+      image: '/images/image_3.webp',
     },
     {
       id: 'cls-4',
       title: 'Practice Hour',
       caption: 'Routine revision and timed problem-solving.',
-      image: '/images/image_.png',
+      image: '/images/image_.webp',
     },
   ],
   celebration: [
@@ -50,13 +50,13 @@ const GALLERY_DATA: Record<GalleryCategory, GalleryItem[]> = {
       id: 'cel-1',
       title: 'Achievement Day',
       caption: 'Celebrating milestones with students and mentors.',
-      image: '/images/image_3.png',
+      image: '/images/image_3.webp',
     },
     {
       id: 'cel-2',
       title: 'Festive Moments',
       caption: 'A joyful environment beyond academics.',
-      image: '/images/image_4.png',
+      image: '/images/image_4.webp',
     },
     {
       id: 'cel-3',
@@ -68,7 +68,7 @@ const GALLERY_DATA: Record<GalleryCategory, GalleryItem[]> = {
       id: 'cel-4',
       title: 'Team Spirit',
       caption: 'Shared moments that build confidence.',
-      image: '/images/image_.png',
+      image: '/images/image_.webp',
     },
   ],
   instruction: [
@@ -88,13 +88,13 @@ const GALLERY_DATA: Record<GalleryCategory, GalleryItem[]> = {
       id: 'ins-3',
       title: 'Worksheet Review',
       caption: 'Performance feedback for every learner.',
-      image: '/images/image_.png',
+      image: '/images/image_.webp',
     },
     {
       id: 'ins-4',
       title: 'Revision Sprint',
       caption: 'Fast recap rounds before tests.',
-      image: '/images/image_3.png',
+      image: '/images/image_3.webp',
     },
   ],
   testimonial: [
@@ -102,7 +102,7 @@ const GALLERY_DATA: Record<GalleryCategory, GalleryItem[]> = {
       id: 'tes-1',
       title: 'Student Feedback',
       caption: 'Stories of confidence and progress.',
-      image: '/images/image_4.png',
+      image: '/images/image_4.webp',
     },
     {
       id: 'tes-2',
@@ -114,13 +114,13 @@ const GALLERY_DATA: Record<GalleryCategory, GalleryItem[]> = {
       id: 'tes-3',
       title: 'Mentor Note',
       caption: 'Consistency and discipline in every batch.',
-      image: '/images/image_4.png',
+      image: '/images/image_4.webp',
     },
     {
       id: 'tes-4',
       title: 'Result Story',
       caption: 'Positive journeys from classroom to rank list.',
-      image: '/images/image_3.png',
+      image: '/images/image_3.webp',
     },
   ],
 }
@@ -144,7 +144,7 @@ function getEmbedSrc(item: GalleryItem): string | null {
 
 function CardMedia({ item }: { item: GalleryItem }) {
   if (item.image) {
-    return <img src={item.image} alt={item.title} />
+    return <img src={item.image} alt={item.caption || item.title} loading="lazy" decoding="async" />
   }
 
   return (
@@ -194,7 +194,7 @@ export default function GaleryPage() {
         <div className="galery-shell">
           <p className="galery-eyebrow">galery</p>
           <h1 className="galery-title">My Visual Diary</h1>
-          <p className="galery-subtitle">Moments from Vidya Bhumi classrooms and student journeys.</p>
+          <p className="galery-subtitle">Moments from Vidyabhumi classrooms and student journeys.</p>
 
           <div className="galery-options" role="tablist" aria-label="Gallery categories">
             {CATEGORY_ORDER.map((category) => (

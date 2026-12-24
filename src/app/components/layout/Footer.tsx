@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="footer" id="cta">
       <div className="container footer-content">
-        <div className="footer-logo">Vidya Bhumi</div>
+        <div className="footer-logo">Vidyabhumi</div>
         <p className="footer-tagline">Transforming Education Through Passion & Innovation</p>
 
         <div className="social-links">
@@ -14,7 +14,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Vidya Bhumi. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Vidyabhumi. All rights reserved.</p>
         </div>
       </div>
     </footer>

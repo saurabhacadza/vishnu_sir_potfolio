@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import { drivePreviewUrl, getDriveId } from '@/lib/embed'
 import './testimonials.css'
 
@@ -8,6 +11,8 @@ const driveId = getDriveId(driveVideoUrl)
 const testimonialVideoSrc = driveId ? drivePreviewUrl(driveId) : null
 
 export default function TestimonialsPage() {
+  const [playVideo, setPlayVideo] = useState(false)
+
   return (
     <main className="page testimonials-page testimonials-video-page">
       <section className="testimonials-video">
@@ -22,14 +27,24 @@ export default function TestimonialsPage() {
 
           <div className="testimonials-video__frame is-rotated">
             <span className="testimonials-video__corner-tag">Student Voice</span>
-            {testimonialVideoSrc ? (
+            {testimonialVideoSrc && playVideo ? (
               <iframe
                 src={testimonialVideoSrc}
-                title="Vidya Bhumi testimonial video"
+                title="Vidyabhumi testimonial video"
                 allow="autoplay; encrypted-media; picture-in-picture"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
               />
+            ) : testimonialVideoSrc ? (
+              <button
+                className="testimonials-video__play"
+                type="button"
+                onClick={() => setPlayVideo(true)}
+                aria-label="Load testimonial video"
+              >
+                <span className="testimonials-video__play-icon" aria-hidden="true">▶</span>
+                <span>Play testimonial video</span>
+              </button>
             ) : (
               <p>
                 Testimonial video is unavailable right now.{' '}

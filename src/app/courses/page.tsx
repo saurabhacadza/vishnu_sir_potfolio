@@ -32,9 +32,9 @@ const emojiMap: Record<string, string[]> = {
 }
 
 export const metadata: Metadata = {
-  title: 'Courses | Re-Wise',
+  title: 'Mathematics and Biology Courses',
   description:
-    'Explore Re-Wise crash courses, target batches, and practice clinics for JEE 2027 with discounted fees, DOST access, and mentor-led doubt support.',
+    'Explore Vidyabhumi Mathematics and Biology courses for school grades, JEE, NEET, AP Calculus and international curricula.',
 }
 
 export default function CoursesPage() {
@@ -63,7 +63,7 @@ export default function CoursesPage() {
             <div className="courses-hero__spotlight">
               <div className="dream-card">
                 <p className="dream-card__tag">Math & Biology</p>
-                <h3>School, competitive exams, and international pathways.</h3>
+                <h2>School, competitive exams, and international pathways.</h2>
                 <p>
                   Structured teaching, practice labs, and mentorship aligned to Boards, JEE, NEET, SAT, AP, and global curricula.
                 </p>
@@ -119,8 +119,10 @@ export default function CoursesPage() {
 
           <div className="course-visual course-block course-block--visual">
             <img
-              src="/images/image_4.png"
-              alt="Students learning in a Re-Wise classroom"
+              src="/images/image_4.webp"
+              alt="Students learning together in a Vidyabhumi classroom"
+              width={1600}
+              height={893}
               loading="lazy"
               decoding="async"
             />

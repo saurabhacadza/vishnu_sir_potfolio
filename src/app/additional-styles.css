@@ -1521,15 +1521,10 @@ html[data-theme='dark'] .rw-hero .hero-eyebrow {
   text-shadow: 0 18px 40px rgba(96, 128, 202, 0.45);
 }
 
-/* Animated gradient text for "Re-Wise" */
+/* Solid brand text */
 .hero-title__brand {
   display: inline-block;
-  background-image: linear-gradient(135deg, #0b1f3b, #1f7a5a);
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: heroBrandGradient 6s ease-in-out infinite;
+  color: #0b1f3b;
 }
 
 .hero-title__strapline {
@@ -1542,27 +1537,6 @@ html[data-theme='dark'] .rw-hero .hero-eyebrow {
   margin-top: -6px;
   transform: translateX(8px) rotate(-3deg);
   text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-}
-
-/* Smooth gradient moving from bottom to top */
-@keyframes heroBrandGradient {
-  0% {
-    background-position: 50% 120%;
-  }
-  50% {
-    background-position: 50% -20%;
-  }
-  100% {
-    background-position: 50% 120%;
-  }
-}
-
-/* Respect reduced motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .hero-title__brand {
-    animation: none;
-    background-position: 50% 50%;
-  }
 }
 
 .hero-title--inline{
@@ -1588,8 +1562,7 @@ html[data-theme='dark'] .hero-heading {
 }
 
 html[data-theme='dark'] .hero-title__brand {
-  background-image: linear-gradient(135deg, #6df9c0, #81ddff, #f9ffab);
-  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  color: #f9f4e9;
 }
 
 .hero-subheading {
@@ -1656,7 +1629,7 @@ html[data-theme='dark'] .hero-subheading {
   }
 }
 
-/* Fix Vidya Bhumi text visibility in dark mode */
+/* Fix Vidyabhumi text visibility in dark mode */
 html[data-theme='dark'] .hero-heading-stagger span {
   background-image: linear-gradient(
     120deg,
@@ -2532,12 +2505,32 @@ html[data-theme='dark'] .teaching-subtitle-small {
   gap: 8px;
 }
 
+.teaching-subgrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.teaching-block-title,
+.teaching-subtitle-small {
+  margin-top: 0;
+}
+
+.teaching-subtitle-small {
+  margin-bottom: 0;
+}
+
 .teaching-line {
   width: 12px;
   height: 2px;
   background: linear-gradient(90deg, #1f7a5a, #0b1f3b);
   margin-top: 8px;
   flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .teaching-subgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* --- Difference Section --- */
@@ -3369,6 +3362,7 @@ html[data-theme='dark'] .special-features-section::after {
   margin-bottom: 60px;
 }
 
+.special-features-section .section-header h1,
 .special-features-section .section-header h2 {
   font-size: clamp(32px, 3.5vw, 48px);
   font-weight: 800;
@@ -3376,6 +3370,7 @@ html[data-theme='dark'] .special-features-section::after {
   margin-bottom: 12px;
 }
 
+html[data-theme='dark'] .special-features-section .section-header h1,
 html[data-theme='dark'] .special-features-section .section-header h2 {
   color: #e9ecf7;
 }
@@ -3419,7 +3414,7 @@ html[data-theme='dark'] .feature-card {
 
 /* --- Themed sections (History + Teaching) --- */
 .section-theme {
-  padding: 80px clamp(16px, 6vw, 72px);
+  padding: var(--vb-section-space) var(--vb-section-gutter);
   background: rgba(255, 255, 255, 0.35);
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -3445,11 +3440,11 @@ html[data-theme='dark'] .section-theme {
 }
 
 .section-theme .section-header h2 {
-  font-size: clamp(32px, 3.5vw, 48px);
+  font-size: var(--vb-section-heading-size);
 }
 
 .section-theme .section-header p {
-  font-size: clamp(16px, 1.8vw, 18px);
+  font-size: var(--vb-section-lede-size);
   color: var(--text-muted, #4b5563);
   margin: 0 auto;
 }
@@ -3574,7 +3569,7 @@ html[data-theme='dark'] .teaching-list li {
 
 @media (max-width: 768px) {
   .section-theme {
-    padding: 60px 16px;
+    padding: 56px 20px;
   }
 
   .history-grid {
@@ -3648,6 +3643,7 @@ html[data-theme='dark'] .teaching-list li {
   display: inline-block;
 }
 
+.feature-card h2,
 .feature-card h3 {
   font-size: 20px;
   font-weight: 700;
@@ -3655,6 +3651,7 @@ html[data-theme='dark'] .teaching-list li {
   margin-bottom: 12px;
 }
 
+html[data-theme='dark'] .feature-card h2,
 html[data-theme='dark'] .feature-card h3 {
   color: #e9ecf7;
 }
@@ -3717,6 +3714,7 @@ html[data-theme='dark'] section.about-section {
   margin-bottom: 60px;
 }
 
+.about-header h1,
 .about-header h2 {
   font-size: clamp(32px, 3.5vw, 48px);
   font-weight: 800;
@@ -3724,6 +3722,7 @@ html[data-theme='dark'] section.about-section {
   margin-bottom: 12px;
 }
 
+html[data-theme='dark'] .about-header h1,
 html[data-theme='dark'] .about-header h2 {
   color: #e9ecf7;
 }
@@ -3763,6 +3762,7 @@ html[data-theme='dark'] .about-card {
   margin-bottom: 16px;
 }
 
+.about-card h2,
 .about-card h3 {
   font-size: 20px;
   font-weight: 700;
@@ -3770,6 +3770,7 @@ html[data-theme='dark'] .about-card {
   margin-bottom: 12px;
 }
 
+html[data-theme='dark'] .about-card h2,
 html[data-theme='dark'] .about-card h3 {
   color: #e9ecf7;
 }
@@ -3791,12 +3792,12 @@ html[data-theme='dark'] .about-card p {
   border-radius: 8px;
   margin-top: 12px;
   font-size: 14px;
-  border-left: 3px solid var(--primary, #0b1f3b);
+  border: 1px solid rgba(11, 31, 59, 0.18);
 }
 
 html[data-theme='dark'] .about-card .highlight {
   background: rgba(125, 219, 240, 0.1);
-  border-left-color: #7ddbf0;
+  border-color: rgba(125, 219, 240, 0.32);
 }
 
 .philosophy-points {
@@ -4615,8 +4616,29 @@ html[data-theme='dark'] #home {
 
 @media (max-width: 640px) {
   .floating-contact {
-    right: max(8px, env(safe-area-inset-right));
-    bottom: max(10px, env(safe-area-inset-bottom));
+    display: none;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .floating-contact--hero-visible {
+    display: flex;
+  }
+
+  .floating-contact__bubble {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .floating-contact__bubble img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .floating-contact__number {
+    display: none;
   }
 }
 

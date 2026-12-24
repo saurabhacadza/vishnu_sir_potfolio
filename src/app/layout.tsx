@@ -1,7 +1,10 @@
-import type { Viewport } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter, Montserrat } from 'next/font/google'
 import './globals.css'
 import './additional-styles.css'
+import './hero.css'
+import './sections-refresh.css'
+import './mobile-methodology.css'
 
 import Navigation from './components/layout/Navigation'
 import ScrollProgress from './components/animations/ScrollProgress'
@@ -29,6 +32,14 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
+}
+
+export const metadata: Metadata = {
+  title: {
+    default: 'Vidyabhumi | Concept-First Science and Mathematics Learning',
+    template: '%s | Vidyabhumi',
+  },
+  description: 'Explore concept-first Mathematics, Physics, Chemistry and Biology learning at Vidyabhumi, with courses for school and entrance exam students.',
 }
 
 export default function RootLayout({
@@ -59,6 +70,10 @@ export default function RootLayout({
 
                 de.setAttribute('data-theme', theme);
                 de.style.colorScheme = theme;
+
+                // Clear credentials left by the former DOST wrapper.
+                document.cookie = 'password=; Max-Age=0; Path=/; SameSite=Strict';
+                document.cookie = 'phone=; Max-Age=0; Path=/; SameSite=Strict';
 
                 document.cookie =
                   'theme=' + theme +

@@ -71,8 +71,8 @@ export default function SpecialFeaturesSection() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true, margin: '-100px' }}
         >
-          <h2>Curious to know what makes us unique?</h2>
-          <p>Here's what sets Vidya Bhumi apart from conventional coaching centers.</p>
+          <h1>What Makes Vidyabhumi Unique?</h1>
+          <p>Here's what sets Vidyabhumi apart from conventional coaching centers.</p>
         </motion.div>
 
         <motion.div
@@ -90,7 +90,7 @@ export default function SpecialFeaturesSection() {
               whileHover="hover"
             >
               <div className="card-icon">{feature.icon}</div>
-              <h3>{feature.title}</h3>
+              <h2>{feature.title}</h2>
               <p>{feature.description}</p>
               <div className="card-accent"></div>
             </motion.div>

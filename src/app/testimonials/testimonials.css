@@ -86,6 +86,45 @@ html[data-theme='dark'] .testimonials-page {
   border: 0;
 }
 
+.testimonials-video__play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: radial-gradient(circle at 50% 40%, #21466b, #0f172a 72%);
+  color: #fff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.testimonials-video__play-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding-left: 4px;
+  border-radius: 50%;
+  background: #fff;
+  color: #0f172a;
+  font-size: 27px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+
+.testimonials-video__play:hover .testimonials-video__play-icon {
+  transform: scale(1.06);
+}
+
+.testimonials-video__play:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: -6px;
+}
+
 .testimonials-video__frame.is-rotated {
   overflow: hidden;
 }
@@ -163,5 +202,73 @@ html[data-theme='dark'] .testimonials-video__frame {
     top: 36px;
     font-size: 0.68rem;
     padding: 7px 12px;
+  }
+}
+
+/* Give the story and video equal presence in the wide hero. */
+.testimonials-video {
+  width: 100%;
+}
+
+.testimonials-video__container.container {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 80px);
+  width: min(100%, 1240px);
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 3vw, 48px);
+}
+
+.testimonials-video__header {
+  margin: 0;
+  text-align: left;
+}
+
+.testimonials-video__header::before {
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-bottom: 24px;
+  border-radius: 999px;
+  background: #b71938;
+  content: '';
+}
+
+.testimonials-video h1 {
+  font-size: clamp(2.6rem, 4.5vw, 4.5rem);
+  line-height: 1.08;
+}
+
+.testimonials-video__subtitle {
+  max-width: 32ch;
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.testimonials-video__frame {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .testimonials-video__container.container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    max-width: 760px;
+  }
+
+  .testimonials-video__header {
+    text-align: center;
+  }
+
+  .testimonials-video__header::before {
+    margin-inline: auto;
+  }
+
+  .testimonials-video__subtitle {
+    margin-inline: auto;
   }
 }

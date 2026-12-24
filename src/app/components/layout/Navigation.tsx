@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { LOGO } from '@/lib/constants'
@@ -30,6 +30,8 @@ export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [theme, setTheme] = useState<'light' | 'dark'>('dark')
   const [hasNewIssue, setHasNewIssue] = useState(false)
+  const menuToggle = useRef<HTMLButtonElement>(null)
+  const menuPanel = useRef<HTMLDivElement>(null)
 
   // Initialize theme from document
   useEffect(() => {
@@ -70,22 +72,44 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  useEffect(() => {
+    const closeOnDesktop = () => {
+      if (window.innerWidth > 1100) setIsMobileMenuOpen(false)
+    }
+    window.addEventListener('resize', closeOnDesktop)
+    return () => window.removeEventListener('resize', closeOnDesktop)
+  }, [])
+
   // Handle escape key to close menu
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isMobileMenuOpen) {
         setIsMobileMenuOpen(false)
+        menuToggle.current?.focus()
+      }
+      if (e.key === 'Tab' && isMobileMenuOpen && menuPanel.current) {
+        const items = Array.from(menuPanel.current.querySelectorAll<HTMLElement>('button, a'))
+        const first = items[0]
+        const last = items[items.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last?.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first?.focus()
+        }
       }
     }
 
     if (isMobileMenuOpen) {
       document.addEventListener('keydown', handleEscape)
+      const previousOverflow = document.body.style.overflow
       document.body.style.overflow = 'hidden'
-    }
-
-    return () => {
-      document.removeEventListener('keydown', handleEscape)
-      document.body.style.overflow = 'auto'
+      menuPanel.current?.querySelector<HTMLButtonElement>('button')?.focus()
+      return () => {
+        document.removeEventListener('keydown', handleEscape)
+        document.body.style.overflow = previousOverflow
+      }
     }
   }, [isMobileMenuOpen])
 
@@ -103,10 +127,15 @@ export default function Navigation() {
     setIsMobileMenuOpen(false)
   }, [])
 
+  const closeAndRestoreFocus = useCallback(() => {
+    setIsMobileMenuOpen(false)
+    menuToggle.current?.focus()
+  }, [])
+
   // Handle backdrop click
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
-      closeMobileMenu()
+      closeAndRestoreFocus()
     }
   }
 
@@ -120,7 +149,7 @@ export default function Navigation() {
             <Link href="/" onClick={closeMobileMenu}>
               <Image
                 src={LOGO}
-                alt="Vidya Bhumi Logo"
+                alt="Vidyabhumi Logo"
                 width={140}
                 height={140}
                 priority
@@ -160,17 +189,19 @@ export default function Navigation() {
             <Link
               href="/dost"
               className="nav-mobile-dost"
-              aria-label="Open Vidya Bhumi Dost"
+              aria-label="Open Vidyabhumi Dost"
               onClick={closeMobileMenu}
             >
               Dost
             </Link>
             {/* Mobile menu toggle */}
             <button
+              ref={menuToggle}
               className={`mobile-toggle ${isMobileMenuOpen ? 'open' : ''}`}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Toggle menu"
+              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
               type="button"
             >
               <span />
@@ -202,10 +233,10 @@ export default function Navigation() {
       )}
 
       {/* Mobile menu panel */}
-      <div className={`mobile-menu-panel ${isMobileMenuOpen ? 'show' : ''}`}>
+      <div id="mobile-navigation" ref={menuPanel} className={`mobile-menu-panel ${isMobileMenuOpen ? 'show' : ''}`} aria-hidden={!isMobileMenuOpen} inert={!isMobileMenuOpen}>
         <button
           className="mobile-menu-close"
-          onClick={closeMobileMenu}
+          onClick={closeAndRestoreFocus}
           aria-label="Close menu"
           type="button"
         >

@@ -18,7 +18,7 @@ const contactChannels = [
     {
       title: 'Talk on WhatsApp',
       description:
-        'Chat instantly with the Vidya Bhumi team for quick clarifications about admission test, batches or results.',
+        'Chat instantly with the Vidyabhumi team for quick clarifications about admission test, batches or results.',
 
         action: { label: 'Message on WhatsApp', href: whatsappHref, external: true },
       meta: '+91 9096139645 · Available 10 AM – 8 PM',
@@ -38,7 +38,7 @@ export default function ContactPage() {
       <section className="contact-hero">
         <div className="container">
           <p className="contact-eyebrow">Need help choosing the right path?</p>
-          <h1>Speak with the Vidya Bhumi team</h1>
+          <h1>Speak with the Vidyabhumi team</h1>
           <p className="contact-lede">
             Parents and students can book a counselling call, chat on WhatsApp or drop us an email.
             We respond quickly so you can make confident decisions about Boards, JEE and NEET prep.

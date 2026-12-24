@@ -8,26 +8,21 @@ const framework = [
   'Reinforcement through application',
 ]
 
-const mathFocus = [
-  'Logic, derivations, and proof-style thinking',
-  'Multi-concept problems that demand structured setup',
-  'Pacing drills that balance accuracy with speed',
-]
-
-const bioFocus = [
-  'Concept mapping with NCERT alignment',
-  'Diagrams and process flows to anchor memory',
-  'Assertion–reason and case-based practice for exams',
+const subjectFocus = [
+  { subject: 'Mathematics', points: ['Build logic through worked derivations', 'Practise multi-step problem solving', 'Apply concepts to board and entrance questions'] },
+  { subject: 'Physics', points: ['Understand concepts through models and diagrams', 'Practise numerical and multi-step problems', 'Apply principles to school and entrance questions'] },
+  { subject: 'Chemistry', points: ['Connect concepts across core chemistry topics', 'Practise reactions, reasoning, and calculations', 'Apply learning to school and entrance questions'] },
+  { subject: 'Biology', points: ['Map concepts with curriculum-aligned terminology', 'Use diagrams and process flows to support recall', 'Practise application and case-based questions'] },
 ]
 
 const teachingHighlights = [
-  'Adaptive practice labs',
-  'Live doubt clinics',
-  'CBT analytics',
-  'Revision sprints',
+  'Adaptive practice',
+  'Doubt support',
+  'Exam practice',
+  'Revision planning',
 ];
 
-const teachingImage = '/images/image_3.png';
+const teachingImage = '/images/methodology-four-subjects.png';
 
 const sectionHeaderVariants = {
   hidden: { opacity: 0, y: 32 },
@@ -104,7 +99,7 @@ export default function TeachingMethodologySection() {
           >
             <motion.div className="teaching-card teaching-grid" variants={cardVariants}>
               <div className="teaching-block">
-                <div className="teaching-block-title">Common Framework</div>
+                <h3 className="teaching-block-title">Common Framework</h3>
                 <ul className="teaching-list">
                   {framework.map((item) => (
                     <li key={item}>
@@ -118,30 +113,20 @@ export default function TeachingMethodologySection() {
 
             <motion.div className="teaching-card teaching-grid" variants={cardVariants}>
               <div className="teaching-block teaching-block--split">
-                <div className="teaching-block-title">Subject-wise Focus</div>
+                <h3 className="teaching-block-title">Subject-wise Focus</h3>
                 <div className="teaching-subgrid">
-                  <div className="teaching-subcol">
-                    <div className="teaching-subtitle-small">Mathematics</div>
-                    <ul className="teaching-list teaching-list--tight">
-                      {mathFocus.map((item) => (
-                        <li key={item}>
-                          <span className="teaching-line" aria-hidden="true" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="teaching-subcol">
-                    <div className="teaching-subtitle-small">Biology</div>
-                    <ul className="teaching-list teaching-list--tight">
-                      {bioFocus.map((item) => (
-                        <li key={item}>
-                          <span className="teaching-line" aria-hidden="true" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  {subjectFocus.map(({ subject, points }) => (
+                    <div className="teaching-subcol" key={subject}>
+                      <details className="teaching-subject-mobile" name="teaching-subject">
+                        <summary>{subject}</summary>
+                        <ul className="teaching-list teaching-list--tight">
+                          {points.map((item) => (
+                            <li key={item}><span className="teaching-line" aria-hidden="true" /><span>{item}</span></li>
+                          ))}
+                        </ul>
+                      </details>
+                    </div>
+                  ))}
                 </div>
               </div>
             </motion.div>
@@ -155,13 +140,18 @@ export default function TeachingMethodologySection() {
             viewport={{ once: true, margin: '-140px' }}
           >
             <div className="teaching-visual__frame">
+              <a href={teachingImage} target="_blank" rel="noopener noreferrer" aria-label="Open the teaching methodology illustration at full size in a new tab">
               <img
                 src={teachingImage}
-                alt="Students collaborating during a Re-Wise session"
+                alt="Common learning framework with examples from mathematics, physics, chemistry, and biology"
+                width={1679}
+                height={937}
                 className="teaching-visual__img"
                 loading="lazy"
                 decoding="async"
               />
+              </a>
+              <a href={teachingImage} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', marginTop: '8px', fontSize: '14px', color: 'var(--text-primary)' }}>View illustration full size (opens in a new tab) ↗</a>
             </div>
           </motion.div>
         </div>

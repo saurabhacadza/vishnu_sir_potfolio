@@ -1,10 +1,10 @@
 // src/app/api/newsletters/route.ts
 // Lists newsletter PDFs from the public Google Drive folder.
-// Fetched fresh on every request, so new uploads appear instantly.
+// Refresh the Drive listing every five minutes to avoid a slow upstream request on every visit.
 import { NextResponse } from 'next/server'
 import { DRIVE_API_KEY, NEWSLETTER_FOLDER_ID } from '@/lib/newsletterConfig'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 const FOLDER_ID = NEWSLETTER_FOLDER_ID
 const API_KEY = DRIVE_API_KEY
@@ -36,7 +36,8 @@ export async function GET() {
 
   try {
     const res = await fetch(`https://www.googleapis.com/drive/v3/files?${params}`, {
-      cache: 'no-store',
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(8000),
     })
 
     if (!res.ok) {
@@ -60,7 +61,7 @@ export async function GET() {
       { success: true, newsletters },
       {
         headers: {
-          'Cache-Control': 'no-store',
+          'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
         },
       }
     )

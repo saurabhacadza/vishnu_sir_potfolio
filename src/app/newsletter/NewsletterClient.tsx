@@ -79,7 +79,7 @@ export default function NewsletterClient() {
     <main className="page newsletter-page">
       <section className="newsletter-hero">
         <div className="container">
-          <p className="newsletter-eyebrow">Vidya Bhumi Newsletter</p>
+          <p className="newsletter-eyebrow">Vidyabhumi Newsletter</p>
           <h1 className="newsletter-title">The Thinking Student</h1>
           <p className="newsletter-lede">
             <strong>
@@ -113,7 +113,7 @@ export default function NewsletterClient() {
 
           {status === 'ready' && newsletters.length > 0 && (
             <div className="newsletter-grid">
-              {newsletters.map((item, index) => (
+              {newsletters.map((item) => (
                 <article key={item.id} className="newsletter-card">
                   <button
                     type="button"
@@ -125,7 +125,8 @@ export default function NewsletterClient() {
                     <img
                       src={thumbnailUrl(item.id)}
                       alt={`${item.title} cover`}
-                      loading={index < 6 ? 'eager' : 'lazy'}
+                      loading="lazy"
+                      decoding="async"
                     />
                     {isRecent(item.createdTime) && (
                       <span className="newsletter-card__new">New</span>

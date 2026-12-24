@@ -1,17 +1,18 @@
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 
 const points = [
   {
-    title: 'Problem in education',
-    text: 'Too many classrooms rush the syllabus without depth, leaving students to guess under exam pressure.',
+    title: 'The challenge',
+    text: 'When topics move too quickly, students can reach exams without a clear grasp of the ideas behind them.',
   },
   {
-    title: 'Built through outcomes',
-    text: 'Results and referrals grew the cohort; each rank earned by systematic practice and mentorship.',
+    title: 'Our approach',
+    text: 'Build understanding step by step, then strengthen it through purposeful practice and reflection.',
   },
   {
-    title: 'Across boards',
-    text: 'Experience spans Indian boards and international curricula — Boards, JEE, NEET, AP, IB.',
+    title: 'The vision',
+    text: 'Students build conceptual clarity, think independently, analyse unfamiliar questions, and solve problems with confidence.',
   },
 ]
 
@@ -30,17 +31,23 @@ export default function HistoryVisionSection() {
           <div className="history-eyebrow">
             History &amp; Vision
           </div>
-          <h2 className="history-title">
-            Authority built on depth.
-          </h2>
+          <h2 className="history-title">Built on Conceptual Depth</h2>
           <p className="history-vision">
-            To build a concept-first, system-driven Science &amp; Mathematics learning platform.
+            A learning experience that helps students understand concepts, practise with purpose, and become confident, independent problem-solvers.
           </p>
+          <Image
+            className="history-illustration"
+            src="/images/conceptual-depth-illustration.png"
+            alt="A student builds understanding step by step, from an open book to a bright idea"
+            width={1774}
+            height={887}
+            sizes="(max-width: 768px) 90vw, 460px"
+          />
         </motion.div>
 
         <motion.div
           className="history-timeline"
-          aria-label="History and vision timeline"
+          aria-label="Our learning philosophy"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-140px' }}

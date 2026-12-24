@@ -1,7 +1,5 @@
 'use client';
 
-import { useEffect } from 'react';
-
 const items = [
   { text: 'E = mc²', top: '12%', left: '8%', size: 24, rot: -6 },
   { text: '∫ F · dr', top: '28%', left: '78%', size: 22, rot: 8 },
@@ -19,31 +17,6 @@ const diagrams = [
 ];
 
 export default function StemOverlay() {
-  // Inject minimal keyframes once
-  useEffect(() => {
-    const id = 'stem-overlay-kf';
-    if (document.getElementById(id)) return;
-    const style = document.createElement('style');
-    style.id = id;
-    style.textContent = `
-      @keyframes stemFloat { 
-        0% { transform: translateY(0) rotate(var(--rot,0deg)); opacity: 0.22; } 
-        50% { transform: translateY(-8px) rotate(calc(var(--rot,0deg) + 2deg)); opacity: 0.3; }
-        100% { transform: translateY(6px) rotate(var(--rot,0deg)); opacity: 0.2; }
-      }
-      @keyframes stemDrift {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(14px); }
-      }
-      @keyframes stemPulse {
-        0% { transform: scale(var(--scale,1)) rotate(0deg); opacity: 0.08; }
-        50% { transform: scale(calc(var(--scale,1) * 1.05)) rotate(1deg); opacity: 0.12; }
-        100% { transform: scale(var(--scale,1)) rotate(0deg); opacity: 0.08; }
-      }
-    `;
-    document.head.appendChild(style);
-  }, []);
-
   return (
     <div
       className="stem-overlay-layer"
@@ -69,9 +42,7 @@ export default function StemOverlay() {
             fontWeight: 700,
             letterSpacing: 0.4,
             opacity: 0.24,
-            '--rot': `${item.rot}deg`,
-            animation: 'stemFloat 8s ease-in-out infinite, stemDrift 22s linear infinite',
-            animationDelay: `${i * 0.6}s`,
+            transform: `rotate(${item.rot}deg)`,
             whiteSpace: 'nowrap',
           } as React.CSSProperties}
         >
@@ -90,9 +61,7 @@ export default function StemOverlay() {
             width: `${120 * d.scale}px`,
             height: `${120 * d.scale}px`,
             opacity: 0.1,
-            '--scale': d.scale,
-            animation: 'stemPulse 10s ease-in-out infinite',
-            animationDelay: `${i * 1.2}s`,
+            transform: `scale(${d.scale})`,
           } as React.CSSProperties}
           fill="none"
           stroke="currentColor"
