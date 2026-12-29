@@ -4,3 +4,10 @@ out
 .env*.local
 *.tsbuildinfo
 .env.production
+
+# local working files, not part of the site
+/Change_Request.docx
+/debug.log
+/reports/
+/public/images/course/physics-course-card.png
+/public/images/course/chemistry-course-card.png
