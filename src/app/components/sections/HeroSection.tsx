@@ -73,7 +73,7 @@ export default function HeroSection() {
       <section id="home" className="section hero-section rw-hero hero-v2" aria-labelledby="hero-heading">
         <div className="container hero-content hero-v2__content">
           <div className="hero-v2__copy">
-            <p className="hero-v2__brand">Vidya Bhumi</p>
+            <p className="hero-v2__brand">Vidyabhumi</p>
             <h1 id="hero-heading" className="hero-v2__title">
               Building Thinkers, <span>Not Just Toppers</span>
             </h1>
