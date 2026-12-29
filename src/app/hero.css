@@ -57,7 +57,8 @@ body .hero-v2.rw-hero .hero-v2__content {
   letter-spacing: .03em;
 }
 
-.hero-v2__brand {
+/* Extra specificity beats the 14px mobile `.hero-section p` rule. */
+body .hero-v2 p.hero-v2__brand {
   margin: 0 0 20px;
   color: #85d7df !important;
   font-family: var(--font-heading), sans-serif;
@@ -90,7 +91,7 @@ html[data-theme='light'] .page > .hero-v2.section.rw-hero {
   --hero-gold: #986618;
 }
 
-html[data-theme='light'] .hero-v2__brand {
+html[data-theme='light'] body .hero-v2 p.hero-v2__brand {
   color: #135a60 !important;
 }
 

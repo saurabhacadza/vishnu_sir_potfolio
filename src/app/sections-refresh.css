@@ -484,7 +484,6 @@ html[data-theme='dark'] .courses-section .course-card--refined .course-number {
     width: 100%;
     max-width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
     gap: 12px;
   }
 
@@ -493,11 +492,9 @@ html[data-theme='dark'] .courses-section .course-card--refined .course-number {
     width: 100%;
     max-width: none;
     min-width: 0;
-    height: fit-content;
-    align-self: start;
     display: flex;
     flex-direction: column;
-    padding: 16px;
+    padding: 12px;
     border-radius: 14px;
     overflow-wrap: normal;
   }
@@ -533,7 +530,7 @@ html[data-theme='dark'] .courses-section .course-card--refined .course-number {
     line-height: 1.5;
   }
 
-  .faculty-section .faculty-more { display: block; grid-column: 1 / -1; margin-top: 12px; }
+  .faculty-section .faculty-more { display: block; grid-column: 1 / -1; margin-top: auto; }
   .faculty-section .faculty-more--desktop { display: none; }
   .faculty-section .faculty-more > summary { display: list-item; cursor: pointer; color: var(--section-accent); font-size: 14px; font-weight: 700; padding-block: 10px; }
   .faculty-section .faculty-more > summary:focus-visible { outline: 3px solid var(--section-accent); outline-offset: 3px; }
@@ -548,8 +545,16 @@ html[data-theme='dark'] .courses-section .course-card--refined .course-number {
   .faculty-section .faculty-more [hidden] { display: none; }
   .faculty-section .faculty-more .faculty-details { margin-top: 8px; }
 
+  /* .page already supplies the side gutter; stacking more squeezes the cards. */
+  .page > .courses-section,
+  .page > .faculty-section,
+  .courses-section .courses-container,
+  .faculty-section .faculty-container {
+    padding-inline: 0;
+  }
+
   .courses-section .courses-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
     gap: 12px;
   }
   .courses-section .courses-grid .course-card--refined {
@@ -557,8 +562,10 @@ html[data-theme='dark'] .courses-section .course-card--refined .course-number {
     flex-direction: column;
   }
   .courses-section .course-card__media {
-    height: clamp(88px, 27vw, 124px);
+    height: auto;
     min-height: 0;
+    aspect-ratio: 3 / 2;
+    max-height: 140px;
   }
   .courses-section .course-card__body { padding: 12px; }
   .courses-section .course-level { font-size: 15px; line-height: 1.25; }
