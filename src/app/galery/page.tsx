@@ -192,7 +192,7 @@ export default function GaleryPage() {
       <div className="galery-backdrop" aria-hidden="true" />
       <div className="container galery-container">
         <div className="galery-shell">
-          <p className="galery-eyebrow">galery</p>
+          <p className="galery-eyebrow">gallery</p>
           <h1 className="galery-title">My Visual Diary</h1>
           <p className="galery-subtitle">Moments from Vidyabhumi classrooms and student journeys.</p>
 

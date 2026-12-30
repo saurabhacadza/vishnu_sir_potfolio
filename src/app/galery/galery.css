@@ -1,7 +1,22 @@
+/* The sticky nav already takes its own space, so drop .page's nav offset and full height. */
+.page:has(> .galery-page) {
+  min-height: 0;
+  padding-top: 0;
+}
+
+/* Hidden behind this page's opaque background, but they overflow and add scrolling. */
+body:has(.galery-page) .rw-bg-layer {
+  display: none;
+}
+
 .galery-page {
   position: relative;
-  min-height: 100vh;
-  padding: 108px 0 72px;
+  display: flex;
+  align-items: center;
+  /* 1px is the nav's bottom border. */
+  min-height: calc(100svh - var(--nav-height, 72px) - 1px);
+  margin-inline: calc(-1 * var(--page-gutter, 0px));
+  padding: 24px 0;
   background:
     radial-gradient(circle at 14% 18%, rgba(96, 165, 250, 0.23), transparent 42%),
     radial-gradient(circle at 84% 24%, rgba(244, 114, 182, 0.16), transparent 38%),
@@ -17,15 +32,18 @@ html[data-theme='dark'] .galery-page {
     linear-gradient(140deg, #111828 0%, #0f172a 45%, #101d34 100%);
 }
 
-.galery-container {
+.galery-page .galery-container {
+  width: 100%;
+  max-width: none;
   position: relative;
   z-index: 1;
 }
 
 .galery-shell {
-  max-width: 1220px;
+  /* Scale with viewport height so cards fill the screen but arrows still fit. */
+  max-width: clamp(640px, calc((100svh - 390px) * 3.5), 1640px);
   margin: 0 auto;
-  padding: clamp(18px, 2.8vw, 34px) clamp(8px, 1.2vw, 16px) 0;
+  padding: 0 clamp(8px, 1.2vw, 16px);
 }
 
 html[data-theme='dark'] .galery-shell {
@@ -65,7 +83,7 @@ html[data-theme='dark'] .galery-title {
 }
 
 .galery-options {
-  margin-top: 26px;
+  margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -103,10 +121,9 @@ html[data-theme='dark'] .galery-chip.is-active {
 }
 
 .galery-stage {
-  margin-top: clamp(24px, 3.2vw, 38px);
-  min-height: clamp(300px, 35vw, 460px);
+  margin-top: 24px;
   display: grid;
-  grid-template-columns: 1fr 1.25fr 1fr;
+  grid-template-columns: 1fr 1.5fr 1fr;
   gap: clamp(12px, 1.8vw, 22px);
   align-items: center;
 }
@@ -230,7 +247,7 @@ html[data-theme='dark'] .galery-video-play {
 }
 
 .galery-controls {
-  margin-top: 22px;
+  margin-top: 16px;
   display: flex;
   justify-content: center;
   gap: 12px;
@@ -255,12 +272,7 @@ html[data-theme='dark'] .galery-controls button {
 }
 
 @media (max-width: 1100px) {
-  .galery-shell {
-    max-width: 1040px;
-  }
-
   .galery-stage {
-    min-height: clamp(280px, 38vw, 400px);
     grid-template-columns: 0.95fr 1.2fr 0.95fr;
   }
 
@@ -274,10 +286,6 @@ html[data-theme='dark'] .galery-controls button {
 }
 
 @media (min-width: 901px) and (max-width: 1280px) {
-  .galery-page {
-    padding: 96px 0 52px;
-  }
-
   .galery-shell {
     padding-inline: 12px;
   }
@@ -285,7 +293,6 @@ html[data-theme='dark'] .galery-controls button {
   .galery-stage {
     grid-template-columns: 0.85fr 1.3fr 0.85fr;
     gap: 14px;
-    min-height: clamp(280px, 34vw, 380px);
   }
 
   .galery-card--left {
@@ -299,17 +306,11 @@ html[data-theme='dark'] .galery-controls button {
 
 @media (max-width: 900px) {
   .galery-page {
-    padding: 94px 0 46px;
-  }
-
-  .galery-shell {
-    padding-top: 10px;
+    align-items: flex-start;
   }
 
   .galery-stage {
     grid-template-columns: 1fr;
-    min-height: auto;
-    margin-top: 22px;
   }
 
   .galery-card--side {
@@ -321,10 +322,6 @@ html[data-theme='dark'] .galery-controls button {
     aspect-ratio: 16 / 11;
   }
 
-  .galery-controls {
-    margin-top: 16px;
-  }
-
   .galery-video-play {
     width: 58px;
     height: 58px;
@@ -333,10 +330,6 @@ html[data-theme='dark'] .galery-controls button {
 }
 
 @media (max-width: 640px) {
-  .galery-page {
-    padding: 88px 0 40px;
-  }
-
   .galery-title {
     font-size: clamp(1.55rem, 7.2vw, 2rem);
   }
