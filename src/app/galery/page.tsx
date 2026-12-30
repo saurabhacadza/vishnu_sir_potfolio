@@ -192,23 +192,27 @@ export default function GaleryPage() {
       <div className="galery-backdrop" aria-hidden="true" />
       <div className="container galery-container">
         <div className="galery-shell">
-          <p className="galery-eyebrow">gallery</p>
-          <h1 className="galery-title">My Visual Diary</h1>
-          <p className="galery-subtitle">Moments from Vidyabhumi classrooms and student journeys.</p>
+          <div className="galery-head">
+            <div>
+              <p className="galery-eyebrow">gallery</p>
+              <h1 className="galery-title">My Visual Diary</h1>
+              <p className="galery-subtitle">Moments from Vidyabhumi classrooms and student journeys.</p>
+            </div>
 
-          <div className="galery-options" role="tablist" aria-label="Gallery categories">
-            {CATEGORY_ORDER.map((category) => (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={activeCategory === category}
-                className={`galery-chip${activeCategory === category ? ' is-active' : ''}`}
-                onClick={() => changeCategory(category)}
-              >
-                {category}
-              </button>
-            ))}
+            <div className="galery-options" role="tablist" aria-label="Gallery categories">
+              {CATEGORY_ORDER.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCategory === category}
+                  className={`galery-chip${activeCategory === category ? ' is-active' : ''}`}
+                  onClick={() => changeCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="galery-stage">

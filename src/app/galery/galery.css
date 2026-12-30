@@ -40,8 +40,7 @@ html[data-theme='dark'] .galery-page {
 }
 
 .galery-shell {
-  /* Scale with viewport height so cards fill the screen but arrows still fit. */
-  max-width: clamp(640px, calc((100svh - 390px) * 3.5), 1640px);
+  max-width: 1640px;
   margin: 0 auto;
   padding: 0 clamp(8px, 1.2vw, 16px);
 }
@@ -82,8 +81,15 @@ html[data-theme='dark'] .galery-title {
   color: #e2e8f0;
 }
 
+.galery-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+}
+
 .galery-options {
-  margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -181,23 +187,20 @@ html[data-theme='dark'] .galery-chip.is-active {
 }
 
 .galery-card--main {
+  width: 100%;
   aspect-ratio: 16 / 11;
+  /* Short screens crop the card instead of pushing the arrows off screen. */
+  max-height: max(240px, calc(100svh - 330px));
   z-index: 2;
   transform: translateY(-6px);
 }
 
 .galery-card--side {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
+  /* Keeps the right card clear of the floating WhatsApp button. */
+  transform: translateY(-32px);
   opacity: 0.8;
   filter: saturate(0.9);
-}
-
-.galery-card--left {
-  transform: translateX(38px) scale(0.94);
-}
-
-.galery-card--right {
-  transform: translateX(-38px) scale(0.94);
 }
 
 .galery-card__overlay {
@@ -275,14 +278,6 @@ html[data-theme='dark'] .galery-controls button {
   .galery-stage {
     grid-template-columns: 0.95fr 1.2fr 0.95fr;
   }
-
-  .galery-card--left {
-    transform: translateX(24px) scale(0.95);
-  }
-
-  .galery-card--right {
-    transform: translateX(-24px) scale(0.95);
-  }
 }
 
 @media (min-width: 901px) and (max-width: 1280px) {
@@ -293,14 +288,6 @@ html[data-theme='dark'] .galery-controls button {
   .galery-stage {
     grid-template-columns: 0.85fr 1.3fr 0.85fr;
     gap: 14px;
-  }
-
-  .galery-card--left {
-    transform: translateX(14px) scale(0.95);
-  }
-
-  .galery-card--right {
-    transform: translateX(-14px) scale(0.95);
   }
 }
 
@@ -319,7 +306,7 @@ html[data-theme='dark'] .galery-controls button {
 
   .galery-card--main {
     transform: none;
-    aspect-ratio: 16 / 11;
+    max-height: none;
   }
 
   .galery-video-play {
